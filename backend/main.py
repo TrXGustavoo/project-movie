@@ -1,23 +1,33 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-
-app = FastAPI()
-
-from database import engine, Base
+# Importamos nossos módulos e o novo router
 import models
+from database import engine
+from routers import users 
 
+# Cria as tabelas no banco de dados se não existirem
 models.Base.metadata.create_all(bind=engine)
 
-# Configuração do CORS para permitir que o app mobile acesse a API
+app = FastAPI(
+    title="API de Filmes",
+    description="Rede Social de Filmes e Avaliações",
+    version="1.0.0"
+)
+
+# Configuração do CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Em produção restringimos isso, mas para dev liberamos tudo
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# Aqui nós "plugamos" o arquivo de rotas de usuários no app principal!
+app.include_router(users.router)
+
+# Rota de saúde (Health Check) só para o frontend saber se a API está no ar
 @app.get("/")
 def read_root():
     return {"status": "A API e o Mobile estão conversando!"}
