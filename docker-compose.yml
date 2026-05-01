@@ -17,6 +17,8 @@ services:
   api:
     build: ./backend  # Aponta para a pasta onde ficará seu código Python
     container_name: movies_api
+    env_file:             # <-- ADICIONE ESTA LINHA
+      - .env
     ports:
       - "8000:8000"
     depends_on:

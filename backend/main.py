@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import models
+from database import engine
+from routers import users, movies, reviews
 
 # Importamos nossos módulos e o novo router
 import models
@@ -26,6 +29,8 @@ app.add_middleware(
 
 # Aqui nós "plugamos" o arquivo de rotas de usuários no app principal!
 app.include_router(users.router)
+app.include_router(movies.router)
+app.include_router(reviews.router)
 
 # Rota de saúde (Health Check) só para o frontend saber se a API está no ar
 @app.get("/")

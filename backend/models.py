@@ -1,6 +1,8 @@
 from sqlalchemy import Column, Integer, String, Float, ForeignKey, Text
 from sqlalchemy.orm import relationship
 from database import Base
+from pydantic import BaseModel, EmailStr
+from typing import List, Optional
 
 class User(Base):
     __tablename__ = "users"
@@ -24,3 +26,16 @@ class Review(Base):
 
     # Relacionamento reverso
     owner = relationship("User", back_populates="reviews")
+class MovieSearchResult(BaseModel):
+    id: int
+    title: str
+    overview: str
+    poster_path: Optional[str]
+    release_date: Optional[str]
+    vote_average: float
+
+class MovieSearchResponse(BaseModel):
+    page: int
+    results: List[MovieSearchResult]
+    total_results: int
+    total_pages: int
